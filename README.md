@@ -1,24 +1,25 @@
-# Será Que Vazpu?
+# Was It Pwned?
 
-Este repositório contém a implementação prática desenvolvida para o seminário de Segurança Computacional. O projeto demonstra a metodologia de proteção e verificação de dados utilizada pelo site *Have I Been Pwned*, ilustrando como é possível consultar o vazamento de uma credencial sem expor ela durante o processo.
+This repository contains the practical implementation developed for a Computer Security seminar. The project demonstrates the data protection and verification methodology used by the *Have I Been Pwned* website, illustrating how a credential can be checked for leaks without ever exposing it during the process.
 
-A base teórica e as técnicas criptográficas aplicadas neste código vêm dos capítulos estudados no livro didático da disciplina.
+The theoretical background and cryptographic techniques applied in this code come from the chapters studied in the course's textbook.
 
-## Metodologia (K-Anonymity e SHA-1)
+## Methodology (K-Anonymity and SHA-1)
 
-O sistema evita a exposição da senha combinando uma função de hash unidirecional (SHA-1) com o modelo de anonimato conhecido como *k-Anonymity*. O fluxo de verificação ocorre da seguinte forma:
+The system avoids exposing the password by combining a one-way hash function (SHA-1) with the anonymity model known as *k-Anonymity*. The verification flow works as follows:
 
-1. **Processamento Local:** Não é seguro deixar a senha caminhando pelos programas em texto cru, então o script no lado do cliente aplica imediatamente a função SHA-1, transformando a senha em um código hexadecimal de 160 bits.
-2. **Fragmentação:** O cliente divide esse hash e envia ao servidor apenas o prefixo (5 primeiros caracteres).
-3. **Busca:** O servidor pesquisa esse prefixo em seu banco de dados de vazamentos e retorna uma lista contendo todos os sufixos (o restante do hash) associados àquele prefixo.
-4. **Validação:** O cliente recebe a lista de sufixos e verifica, na própria máquina, se o seu sufixo original está entre os resultados retornados.
+1. **Local processing:** It isn't safe to let the password travel through the program in plain text, so the client-side script immediately applies the SHA-1 function, turning the password into a 160-bit hexadecimal code.
+2. **Fragmentation:** The client splits that hash and sends only the prefix (first 5 characters) to the server.
+3. **Lookup:** The server searches for that prefix in its breach database and returns a list of all the suffixes (the rest of the hash) associated with that prefix.
+4. **Validation:** The client receives the list of suffixes and checks, on its own machine, whether its original suffix is among the returned results.
 
-Com essa arquitetura, mesmo que a comunicação seja interceptada, o invasor terá acesso apenas a um fragmento de 5 caracteres, o que é insuficiente para reverter ou deduzir a senha original.
+With this architecture, even if the communication is intercepted, an attacker only gets access to a 5-character fragment, which isn't enough to reverse or deduce the original password.
 
-## Estrutura da Demonstração
+## Demo structure
 
-A aplicação roda diretamente no terminal, sem a necessidade de bibliotecas externas. Usamos só os módulos nativos `hashlib`, `time` e `os` do Python. 
+The application runs directly in the terminal, with no external dependencies. It only uses Python's native `hashlib`, `time` and `os` modules.
 
-Para iniciar a demonstração, execute o comando:
+To start the demo, run:
 ```bash
 python pwned.py
+```
